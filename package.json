@@ -1,0 +1,20 @@
+{
+  "name": "cookie-consent",
+  "version": "0.1.0",
+  "description": "Lightweight vanilla JS cookie consent tool",
+  "license": "MIT",
+  "main": "dist/cookie-consent.js",
+  "module": "dist/cookie-consent.esm.js",
+  "types": "dist/cookie-consent.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/build.js",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
