@@ -4,17 +4,21 @@
   "description": "Lightweight vanilla JS cookie consent tool",
   "license": "MIT",
   "main": "dist/cookie-consent.js",
-  "module": "dist/cookie-consent.esm.js",
+  "module": "dist/cookie-consent.js",
   "types": "dist/cookie-consent.d.ts",
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc && node scripts/build.js",
-    "dev": "tsc --watch",
+    "build": "rollup -c && tsc",
+    "dev": "rollup -c -w",
+    "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
+    "@rollup/plugin-typescript": "^12.3.0",
+    "rollup": "^4.62.4",
+    "tslib": "^2.8.1",
     "typescript": "^5.5.0"
   }
 }
