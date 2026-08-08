@@ -2,13 +2,14 @@ import type { CookieConsentUIActions, CookieConsentUIConfig, ICookieConsentUI } 
 import { UI_DEFAULTS } from './defaults.js';
 
 /**
- * Manages the consent banner and preferences `<dialog>` elements.
- *
- * Users provide their own HTML dialogs.  This class resolves them by ID,
+ * Manages user-provided `<dialog>` elements — resolves them by ID,
  * wires up `data-cc-action` buttons, and fires the supplied
  * {@link CookieConsentUIActions} callbacks.
+ *
+ * Use this when you want full control over the dialog markup and styling.
+ * For a zero-markup approach see {@link InjectedCookieConsentUI}.
  */
-export class CookieConsentUI implements ICookieConsentUI {
+export class DialogCookieConsentUI implements ICookieConsentUI {
   private bannerId: string;
   private preferencesId: string;
   private actions: CookieConsentUIActions;
@@ -93,10 +94,10 @@ export class CookieConsentUI implements ICookieConsentUI {
   private resolveDialog(id: string): HTMLDialogElement {
     const el = document.getElementById(id);
     if (!el) {
-      throw new Error(`CookieConsentUI: <dialog id="${id}"> not found in the DOM.`);
+      throw new Error(`DialogCookieConsentUI: <dialog id="${id}"> not found in the DOM.`);
     }
     if (!(el instanceof HTMLDialogElement)) {
-      throw new Error(`CookieConsentUI: #${id} is not a <dialog> element.`);
+      throw new Error(`DialogCookieConsentUI: #${id} is not a <dialog> element.`);
     }
     return el;
   }

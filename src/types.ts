@@ -4,6 +4,10 @@
 export interface Category {
   /** Unique key (e.g. "analytics", "marketing"). */
   key: string;
+  /** Human-readable label used by {@link InjectedCookieConsentUI}. */
+  label?: string;
+  /** Description used by {@link InjectedCookieConsentUI}. */
+  description?: string;
   /** Is this category required (can't be opted out)? */
   required?: boolean;
   /** Default consent state if user hasn't chosen yet. */
@@ -40,7 +44,7 @@ export interface CookieConsentUIActions {
   onSave: (consent: Record<string, boolean>) => void;
 }
 
-/** Configuration for {@link CookieConsentUI}. */
+/** Configuration for {@link DialogCookieConsentUI}. */
 export interface CookieConsentUIConfig {
   /**
    * ID of the `<dialog>` element that acts as the consent banner.
@@ -52,6 +56,29 @@ export interface CookieConsentUIConfig {
    * @default "cc-preferences"
    */
   preferencesId?: string;
+}
+
+/**
+ * Configuration for {@link InjectedCookieConsentUI}.
+ *
+ * Extends {@link CookieConsentUIConfig} with text labels so the UI can
+ * generate all markup and styling itself — zero HTML required on the page.
+ */
+export interface InjectedCookieConsentUIConfig extends CookieConsentUIConfig {
+  /** Banner heading. @default "This website uses cookies" */
+  bannerTitle?: string;
+  /** Banner description. @default "We use cookies to improve your experience." */
+  bannerDescription?: string;
+  /** Accept-all button. @default "Accept All" */
+  acceptAllLabel?: string;
+  /** Reject-all button. @default "Reject All" */
+  rejectAllLabel?: string;
+  /** Customize button. @default "Customize" */
+  customizeLabel?: string;
+  /** Save preferences button. @default "Save Preferences" */
+  saveLabel?: string;
+  /** Suffix for required checkboxes. @default "(required)" */
+  requiredLabel?: string;
 }
 
 // ── Script activator ────────────────────────────────────────────────────────

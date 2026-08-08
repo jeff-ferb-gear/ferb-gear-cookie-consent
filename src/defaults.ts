@@ -13,9 +13,9 @@ export const DEFAULTS: Required<Omit<CookieConsentConfig, 'categories' | 'ui' | 
 };
 
 export const DEFAULT_CATEGORIES: Category[] = [
-  { key: 'necessary', required: true, default: true },
-  { key: 'analytics', required: false, default: false },
-  { key: 'marketing', required: false, default: false },
+  { key: 'necessary', label: 'Necessary', description: 'Essential cookies required for the website to function properly.', required: true, default: true },
+  { key: 'analytics', label: 'Analytics', description: 'Cookies that help us understand how visitors interact with the website.', required: false, default: false },
+  { key: 'marketing', label: 'Marketing', description: 'Cookies used to deliver personalised advertisements.', required: false, default: false },
 ];
 
 export const DEFAULT_GOOGLE_MAPPING: GoogleConsentMapping = {

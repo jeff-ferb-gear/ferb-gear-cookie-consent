@@ -2,11 +2,11 @@ import type { Category, CookieConsentConfig, ICookieConsentUI, IScriptActivator 
 import { DEFAULTS, DEFAULT_CATEGORIES } from './defaults.js';
 import { getCookie, setCookie } from './cookies.js';
 import { DataAttrScriptActivator } from './activators/data-attr.js';
-import { CookieConsentUI } from './ui.js';
+import { DialogCookieConsentUI } from './ui.js';
 
 /**
  * Consent manager — owns the consent cookie, category definitions, and
- * script activation.  Delegates UI to {@link CookieConsentUI}.
+ * script activation.  Delegates UI to {@link DialogCookieConsentUI}.
  */
 export class CookieConsentManager {
   private config: Required<Omit<CookieConsentConfig, 'categories' | 'ui' | 'scriptActivator'>> & {
@@ -29,7 +29,7 @@ export class CookieConsentManager {
 
     this.ui =
       userConfig.ui ??
-      new CookieConsentUI(
+      new DialogCookieConsentUI(
         { bannerId: this.config.bannerId, preferencesId: this.config.preferencesId },
         {
           onAcceptAll: () => this.handleAcceptAll(),

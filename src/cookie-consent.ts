@@ -13,7 +13,8 @@ import { CookieConsentManager } from './manager.js';
 export { CookieConsentManager, CookieConsentManager as CookieConsent };
 export default CookieConsentManager;
 
-export { CookieConsentUI } from './ui.js';
+export { DialogCookieConsentUI, DialogCookieConsentUI as CookieConsentUI } from './ui.js';
+export { InjectedCookieConsentUI } from './ui-injected.js';
 export { DataAttrScriptActivator } from './activators/data-attr.js';
 export { GoogleConsentModeActivator } from './activators/google-consent.js';
 
@@ -24,5 +25,6 @@ export type {
   CookieConsentUIConfig,
   GoogleConsentMapping,
   ICookieConsentUI,
+  InjectedCookieConsentUIConfig,
   IScriptActivator,
 } from './types.js';
