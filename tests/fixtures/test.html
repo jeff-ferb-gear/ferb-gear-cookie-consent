@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cookie Consent Test</title>
+</head>
+<body>
+
+  <!-- Banner dialog -->
+  <dialog id="cc-banner">
+    <p>We use cookies to improve your experience.</p>
+    <button data-cc-action="accept">Accept All</button>
+    <button data-cc-action="reject">Reject All</button>
+    <button data-cc-action="customize">Customize</button>
+  </dialog>
+
+  <!-- Preferences dialog -->
+  <dialog id="cc-preferences">
+    <h2>Cookie Preferences</h2>
+    <label>
+      <input type="checkbox" data-cc-category="necessary" checked disabled>
+      Necessary (required)
+    </label>
+    <label>
+      <input type="checkbox" data-cc-category="analytics">
+      Analytics
+    </label>
+    <label>
+      <input type="checkbox" data-cc-category="marketing">
+      Marketing
+    </label>
+    <button data-cc-action="save">Save Preferences</button>
+  </dialog>
+
+  <!-- Remote script (disabled until consent) -->
+  <script data-cc-category="analytics" data-cc-src="/tests/fixtures/remote-script.js"></script>
+
+  <!-- Inline script (disabled until consent) -->
+  <script data-cc-category="marketing" type="text/not-javascript">
+    window.__marketingLoaded = true;
+  </script>
+
+  <!-- Load the library (IIFE — works with file://) -->
+  <script src="/dist/cookie-consent.iife.js"></script>
+  <script>
+    window.CC = new CookieConsent.CookieConsent();
+    window.CC.init();
+  </script>
+
+</body>
+</html>
